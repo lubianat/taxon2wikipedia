@@ -496,7 +496,7 @@ def render_taxonomy(results_df, qid, lang="pt"):
     if "taxon_authorLabel.value" not in results_df:
         description = ""
     else:
-        taxon_author_labels = results_df["taxon_authorLabel.value"].values
+        taxon_author_labels = results_df["taxon_authorLabel.value"].dropna().unique()
         description_year = results_df["description_year.value"][0]
         taxon_author_labels = [f"[[{name}]]" for name in taxon_author_labels]
         description = f"{strings['taxon_described']} [[{description_year}]] por {render_list_without_dict(taxon_author_labels)}. {get_gbif_ref(qid, lang)}"
@@ -504,7 +504,7 @@ def render_taxonomy(results_df, qid, lang="pt"):
     qid_for_basionym = check_if_has_basionym(qid)
     if qid_for_basionym:
         basionym_results_df = get_results_dataframe_from_wikidata(qid_for_basionym)
-        basionym_author_labels = basionym_results_df["taxon_authorLabel.value"].values
+        basionym_author_labels = basionym_results_df["taxon_authorLabel.value"].dropna().unique()
         basionym_year = basionym_results_df["description_year.value"][0]
         basionym_author_labels = [f"[[{name}]]" for name in basionym_author_labels]
         if lang == "pt":
